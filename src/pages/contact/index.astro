@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import { profile } from '../../data/portfolio';
+---
+<Base title="Kontakt" description="Kontakt zu Justin-Daniel Schuldt, GitHub und LinkedIn.">
+  <SectionTitle index="08 / Contact" title="Kontakt aufnehmen." description="Ich freue mich über Austausch zu technischen Projekten, Lernmöglichkeiten und beruflichen Einstiegsperspektiven im IT- und DevOps-Umfeld." />
+  <div class="grid two">
+    <article class="panel content"><h2>E-Mail</h2><p>Direkter Kontakt ohne Tracking-Formular.</p><a href={'mailto:' + profile.email}>{profile.email}</a></article>
+    <article class="panel content"><h2>GitHub</h2><p>Quellcode, Projektdokumentation und Versionsgeschichte.</p><a href={profile.github}>JayD-labs auf GitHub ↗</a></article>
+    <article class="panel content"><h2>LinkedIn</h2><p>Beruflicher Austausch und Vernetzung.</p><a href={profile.linkedin}>LinkedIn-Profil ↗</a></article>
+    <article class="panel content"><h2>Microsoft Learn</h2><p>Erworbene Lernnachweise.</p><a href={profile.learn}>Microsoft Learn-Profil ↗</a></article>
+  </div>
+</Base>

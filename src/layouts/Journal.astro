@@ -1,0 +1,11 @@
+---
+import Base from './Base.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+interface Props { frontmatter: { title: string; description: string; date: string; draft?: boolean } }
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description} noindex={frontmatter.draft === true}>
+  <p><a href="/journal/">← Engineering Journal</a></p>
+  <div class="section"><SectionTitle index={frontmatter.date + ' / ADR'} title={frontmatter.title} description={frontmatter.description} /></div>
+  <article class="content"><slot /></article>
+</Base>

@@ -1,4 +1,13 @@
-.DS_Store
+# Generated build files and local configuration
+node_modules/
+dist/
+.astro/
+.generated-public/
+playwright-report/
+test-results/
+lighthouse-reports/
 .env
 .env.*
 !.env.example
+.DS_Store
+baseline.tgz

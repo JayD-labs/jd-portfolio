@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+const articles = Object.values(import.meta.glob('./*.md', { eager: true })) as { url?: string; frontmatter: { title: string; description: string; date: string; draft?: boolean } }[];
+const published = articles.filter(article => !article.frontmatter.draft && article.url).sort((a,b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
+---
+<Base title="Engineering Journal" description="Technische Dokumentation, Architekturentscheidungen und geplante Lernbeiträge.">
+  <SectionTitle index="07 / Engineering journal" title="Engineering Journal" description="Ein Platz für tatsächlich entstandene technische Dokumentation. Keine erfundenen Tutorials oder Projektberichte." />
+  <div class="grid two">{published.map(article => <article class="panel content"><p class="eyebrow">{article.frontmatter.date} / Architekturentscheidung</p><h2><a href={article.url}>{article.frontmatter.title}</a></h2><p>{article.frontmatter.description}</p></article>)}</div>
+  <section class="section panel content"><h2>Geplante Themen</h2><p>Restore-Tests, Linux-Diagnose, CI/CD-Lernerfahrungen und Infrastrukturentscheidungen. Neue Beiträge erscheinen erst, wenn die zugrunde liegende Arbeit dokumentiert ist.</p></section>
+</Base>

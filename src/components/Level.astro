@@ -1,0 +1,7 @@
+---
+import type { Level } from '../data/portfolio';
+interface Props { level: Level }
+const { level } = Astro.props;
+const tone = { Praxis: 'practice', Grundlagen: 'foundation', Lernziel: 'planned' }[level];
+---
+<span class:list={['level', tone]}><span class="level-dot" aria-hidden="true"></span>{level}</span>

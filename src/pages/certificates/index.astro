@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import { certificates, profile } from '../../data/portfolio';
+---
+<Base title="Zertifikate & Nachweise" description="Vorhandene Microsoft-Learn-Kurs- und Modulnachweise als PDF, nach Themen gruppiert.">
+  <SectionTitle index="06 / Evidence" title="Zertifikate & Nachweise" description="Bereits erworbene Kurs-, Modul- und Applied-Skills-Nachweise aus dem bisherigen Portfolio. Kursnachweise sind keine pauschalen Berufsqualifikationen." />
+  <div class="actions"><a class="button" href={profile.learn}>Microsoft Learn-Profil ↗</a></div>
+  <div class="grid section">{certificates.map(group => <section class="panel">
+    <h2>{group.category}</h2>
+    <ul class="cert-list">{group.items.map(item => <li><a href={'/assets/certificates/' + item.file}>{item.title} (PDF)</a><span>{item.kind}</span></li>)}</ul>
+  </section>)}</div>
+</Base>

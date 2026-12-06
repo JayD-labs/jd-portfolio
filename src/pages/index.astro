@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile, projects } from '../data/portfolio';
+---
+<Base title="Justin-Daniel Schuldt – angehender DevOps Engineer" description="Engineering-Portfolio: Linux, Automatisierung, Container, Netzwerke und der Weg ins DevOps Engineering.">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">01 / Engineering portfolio · IT-Quereinstieg</p>
+      <h1 id="hero-title">Justin-Daniel<br />Schuldt<span>.</span></h1>
+      <p class="role">{profile.role}</p>
+      <p class="lede">Ich baue, betreibe und dokumentiere eigene technische Projekte. Mein Ziel: zuverlässige Systeme verstehen, wiederholbare Prozesse entwickeln und mich Schritt für Schritt zum DevOps Engineer weiterentwickeln.</p>
+      <div class="actions"><a class="button primary" href="/projects/">Projekte entdecken <span aria-hidden="true">→</span></a><a class="button" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <aside class="profile-panel panel" aria-label="Engineering-Profil">
+      <p class="eyebrow">Profil / Lernstand</p>
+      <div class="profile-top">
+        <img src="/assets/images/profile-web.webp" alt="Porträt von Justin-Daniel Schuldt" width="320" height="320" decoding="async" />
+        <div><h2>JD Engineering</h2><p>Persönliche Projekte &amp; Praxis</p></div>
+      </div>
+      <dl>
+        <div><dt>Zielrichtung</dt><dd>DevOps Engineering</dd></div>
+        <div><dt>Praktischer Schwerpunkt</dt><dd>Linux · Docker · Self-hosting</dd></div>
+        <div><dt>Grundlagen</dt><dd>Python · Bash · Git</dd></div>
+        <div><dt>Ausbau</dt><dd>CI/CD · IaC · Observability</dd></div>
+      </dl>
+      <a href="/roadmap/">Lernroadmap ansehen <span aria-hidden="true">→</span></a>
+    </aside>
+  </section>
+  <section aria-labelledby="focus-title">
+    <div class="section-heading"><div><p class="eyebrow">02 / Focus</p><h2 id="focus-title">Engineering-Schwerpunkte</h2></div><a href="/skills/">Alle Fähigkeiten →</a></div>
+    <div class="grid three">
+      <article class="panel"><p class="eyebrow">01 / Operate</p><h3>Infrastructure</h3><p>Linux-Systeme, Container, Netzwerke und privates Self-hosting.</p></article>
+      <article class="panel"><p class="eyebrow">02 / Automate</p><h3>Automation</h3><p>Python, Shell-Skripte, versionierte Backups und der Einstieg in CI/CD.</p></article>
+      <article class="panel"><p class="eyebrow">03 / Improve</p><h3>Reliability &amp; Security</h3><p>Nachvollziehbare Änderungen, kontrollierte Zugriffe und wiederherstellbare Daten.</p></article>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="featured-title">
+    <div class="section-heading"><div><p class="eyebrow">03 / Selected work</p><h2 id="featured-title">Ausgewählte Projekte</h2></div><a href="/projects/">Alle Case Studies →</a></div>
+    <div class="grid two">{projects.slice(0,4).map((project,index) => <ProjectCard project={project} index={index} />)}</div>
+  </section>
+  <section class="section panel" aria-labelledby="delivery-title">
+    <div class="section-heading"><div><p class="eyebrow">04 / Delivery &amp; evidence</p><h2 id="delivery-title">Diese Website ist ein Engineering-Projekt.</h2></div></div>
+    <p>Quellcode, Build- und Testprotokolle sind die Referenz für den tatsächlichen Projektzustand. Dieses Portfolio zeigt keine simulierten Betriebsdaten. Der Redesign-Prozess wird KI-unterstützt durchgeführt und als solcher dokumentiert.</p>
+    <div class="actions"><a class="button" href={profile.repository + '/actions'}>GitHub Actions – echte Prüfläufe ↗</a><a class="button" href="/journal/architektur/">Architekturentscheidung</a><a class="button" href="/certificates/">Nachweise</a></div>
+  </section>
+</Base>

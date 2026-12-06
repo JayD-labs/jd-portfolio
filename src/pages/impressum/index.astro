@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import { profile } from '../../data/portfolio';
+---
+<Base title="Impressum – unvollständiger Entwurf" description="Anbieterangaben zur persönlichen Website. Rechtliche Prüfung steht aus." noindex>
+  <SectionTitle index="Legal / Entwurf" title="Impressum" />
+  <div class="content">
+    <div class="callout"><p><strong>Vor Freigabe zu prüfen:</strong> Die ladungsfähige Anschrift ist wie in der bisherigen Website noch nicht angegeben. Sofern eine Anbieterkennzeichnungspflicht besteht, ist das Impressum daher unvollständig.</p></div>
+    <h2>Angaben zum Anbieter</h2><p>{profile.name}</p>
+    <h2>Kontakt</h2><p><a href={'mailto:' + profile.email}>{profile.email}</a></p>
+  </div>
+</Base>

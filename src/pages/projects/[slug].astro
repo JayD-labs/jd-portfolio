@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import Flow from '../../components/Flow.astro';
+import { projects } from '../../data/portfolio';
+import type { Project } from '../../data/portfolio';
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<Base title={project.title} description={project.summary}>
+  <p><a href="/projects/">← Alle Projekte</a></p>
+  <div class="section"><SectionTitle index={project.category} title={project.title} description={project.summary} /></div>
+  <div class="panel"><p class="eyebrow">Dokumentierter Projektstatus</p><h2>{project.status}</h2><p>{project.evidence}</p></div>
+  <Flow steps={project.flow} />
+  <div class="grid two section">
+    <article class="panel content"><h2>Problemstellung</h2><p>{project.problem}</p></article>
+    <article class="panel content"><h2>Lösungsansatz</h2><p>{project.approach}</p></article>
+    <article class="panel content"><h2>Herausforderungen</h2><p>{project.challenge}</p></article>
+    <article class="panel content"><h2>Erkenntnisse &amp; Lernfelder</h2><p>{project.learning}</p></article>
+  </div>
+  <div class="section panel"><h2>Technology Stack</h2><ul class="tags">{project.stack.map(tool => <li>{tool}</li>)}</ul>
+    <div class="actions">{project.href && <a class="button primary" href={project.href}>GitHub-Repository ↗</a>}{project.website && <a class="button" href={project.website}>Projektwebsite ↗</a>}{project.slug === 'homelab' && <a class="button" href="/homelab/">Infrastrukturübersicht</a>}{project.slug === 'portfolio' && <a class="button" href={project.href + '/actions'}>Prüfläufe ↗</a>}</div>
+  </div>
+</Base>

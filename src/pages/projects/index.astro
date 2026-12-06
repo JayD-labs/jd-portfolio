@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/portfolio';
+---
+<Base title="Engineering Projects" description="Technische Case Studies zu Axiom, Backups, Self-hosting, APIs und Infrastruktur.">
+  <SectionTitle index="03 / Case studies" title="Engineering Projects" description="Eigene Projekte mit Problemstellung, Architektur, Lösungsansatz und Lernschritten. Statusangaben beziehen sich auf dokumentierte Projektstände, nicht auf Live-Telemetrie." />
+  <div class="grid two">{projects.map((project,index) => <ProjectCard project={project} index={index} />)}</div>
+</Base>

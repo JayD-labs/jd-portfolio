@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/portfolio';
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+const nav = [
+  ['/', 'Home'], ['/about/', 'Über mich'], ['/skills/', 'Skills'],
+  ['/projects/', 'Projekte'], ['/homelab/', 'Homelab'], ['/roadmap/', 'Roadmap'],
+  ['/certificates/', 'Nachweise'], ['/journal/', 'Journal'], ['/contact/', 'Kontakt'],
+];
+const current = Astro.url.pathname;
+const isActive = (path: string) => path === '/' ? current === '/' : current.startsWith(path);
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#111613" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={new URL(current, Astro.site)} />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/jd-icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={`${title} | JD Engineering`} />
+  <meta property="og:description" content={description} />
+  <title>{title} | JD Engineering</title>
+</head>
+<body>
+  <a class="skip" href="#main-content">Zum Hauptinhalt</a>
+  <header class="topbar">
+    <div class="shell nav-shell">
+      <a href="/" class="brand" aria-label="JD Engineering – Startseite"><span class="brand-mark" aria-hidden="true">JD<span>.</span></span><span class="brand-text">ENGINEERING<span> / PORTFOLIO</span></span></a>
+      <a class="github-link" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+      <nav aria-label="Hauptnavigation" class="main-nav">
+        {nav.map(([path,label]) => <a href={path} aria-current={isActive(path) ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="shell page" tabindex="-1"><slot /></main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="/">JD<span class="accent">.</span> / Engineering</a><p>Persönliche Projekte · nachvollziehbares Lernen</p></div>
+      <nav aria-label="Footer"><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/vault/">Private Dienste</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

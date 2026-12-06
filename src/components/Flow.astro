@@ -1,0 +1,10 @@
+---
+interface Props { steps: string[]; label?: string }
+const { steps, label = 'Vereinfachtes Architekturdiagramm' } = Astro.props;
+---
+<figure class="architecture">
+  <figcaption class="eyebrow">{label}</figcaption>
+  <ol class="flow">
+    {steps.map((step, index) => <li><span class="flow-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span>{step}</span></li>)}
+  </ol>
+</figure>

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import Level from '../../components/Level.astro';
+import { skills } from '../../data/portfolio';
+---
+<Base title="Engineering Skills" description="Belegte praktische Erfahrungen, Grundlagen und Lernziele in zehn technischen Kategorien.">
+  <SectionTitle index="02 / Competencies" title="Engineering Skills" description="Nachvollziehbare Kenntnisse statt Prozentwerte. Die Einordnung beschreibt persönliche Lern- und Projekterfahrung, keine berufliche Seniorität." />
+  <div class="legend" aria-label="Bedeutung der Erfahrungsstufen">
+    <div><Level level="Praxis" /><p>In eigenen Projekten angewendet</p></div>
+    <div><Level level="Grundlagen" /><p>Erste Kenntnisse oder Kurse</p></div>
+    <div><Level level="Lernziel" /><p>Noch kein belegter Praxisnachweis</p></div>
+  </div>
+  <div class="grid two">{skills.map(skill => <article class="panel skill-card">
+    <div class="card-meta"><h2>{skill.category}</h2><Level level={skill.level} /></div>
+    <ul class="tags" aria-label={skill.level === 'Lernziel' ? 'Geplante Technologien' : 'Technische Themen'}>{skill.tools.map(tool => <li>{tool}</li>)}</ul>
+    <p><strong>Nachweis:</strong> {skill.evidence}</p><p><strong>Nächster Schritt:</strong> {skill.next}</p>
+  </article>)}</div>
+  <div class="section actions"><a class="button primary" href="/certificates/">PDF-Nachweise ansehen</a><a class="button" href="/roadmap/">Roadmap</a></div>
+</Base>
