@@ -1,0 +1,12 @@
+node_modules
+dist
+.generated-public
+.astro
+.git
+.github
+.env
+.env.*
+playwright-report
+test-results
+lighthouse-reports
+baseline.tgz

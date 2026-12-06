@@ -1,0 +1,8 @@
+services:
+  preview:
+    build: .
+    ports:
+      - "127.0.0.1:4321:4321"
+    init: true
+    security_opt:
+      - no-new-privileges:true
