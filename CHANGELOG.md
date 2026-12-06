@@ -21,3 +21,6 @@
 
 ### Release
 - Eigentümerfreigabe erteilt; Pages-Quelle laut Eigentümer auf GitHub Actions umgestellt. Rechtstexte technisch konkretisiert. Dokumentierte versionsbezogene Freigabe trotz offener rechtlicher Prüfung und fehlender ladungsfähiger Anschrift. Veröffentlichung nur nach erfolgreicher CI.
+
+### Portfolio cleanup (2026-12-06)
+- JD-LifeHub / AuthService and JD Backup System removed from the public project catalog, generated detail pages, navigation and project evidence at the owner's request. Backup is a learning goal, not a finished system. Original repositories and historical Git records remain unchanged.

@@ -4,7 +4,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 
 const dist = resolve('dist');
-const routes = ['', 'about', 'skills', 'projects', 'projects/axiom', 'projects/backup', 'projects/vaultwarden', 'projects/lifehub', 'projects/portfolio', 'projects/homelab', 'homelab', 'roadmap', 'certificates', 'journal', 'journal/architektur', 'contact', 'impressum', 'datenschutz', 'vault'];
+const routes = ['', 'about', 'skills', 'projects', 'projects/axiom', 'projects/vaultwarden', 'projects/portfolio', 'projects/homelab', 'homelab', 'roadmap', 'certificates', 'journal', 'journal/architektur', 'contact', 'impressum', 'datenschutz', 'vault'];
 const readPage = route => readFile(join(dist,route,'index.html'),'utf8');
 const links = html => Array.from(html.matchAll(/\b(?:href|src)="([^"]+)"/g), match => match[1]);
 const target = async pathname => {
@@ -13,7 +13,7 @@ const target = async pathname => {
   return (await stat(file)).isDirectory() ? join(file,'index.html') : file;
 };
 
-test('all 19 portfolio routes have metadata, a single H1, a skip link and CSP', async () => {
+test('all 17 portfolio routes have metadata, a single H1, a skip link and CSP', async () => {
   for (const route of routes) {
     const html = await readPage(route);
     assert.match(html, /<html lang="de"/, route);
@@ -94,4 +94,11 @@ test('contact is local-only, with no network form submission', async () => {
   assert.equal(url.searchParams.get('subject'),'Hi  Bcc: other@example.com');
   assert.equal(url.searchParams.get('body'),'Name: J & D\r\n\r\nGrüße & ? #');
   assert.equal(url.searchParams.has('bcc'),false);
+});
+
+test('retired projects are absent from public navigation and sitemap', async () => {
+  for (const route of routes) {
+    assert.doesNotMatch(await readPage(route), /\/projects\/(?:backup|lifehub)\/|JD Backup System|JD-LifeHub|AuthService/i, route);
+  }
+  assert.doesNotMatch(await readFile(join(dist,'sitemap.xml'),'utf8'), /\/projects\/(?:backup|lifehub)\//);
 });

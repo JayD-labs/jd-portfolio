@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const routes = ['/', '/about/', '/skills/', '/projects/', '/homelab/', '/roadmap/', '/certificates/', '/journal/', '/contact/', '/projects/axiom/', '/projects/backup/', '/projects/vaultwarden/', '/projects/lifehub/', '/projects/portfolio/', '/projects/homelab/', '/journal/architektur/', '/impressum/', '/datenschutz/', '/vault/'];
+const routes = ['/', '/about/', '/skills/', '/projects/', '/homelab/', '/roadmap/', '/certificates/', '/journal/', '/contact/', '/projects/axiom/', '/projects/vaultwarden/', '/projects/portfolio/', '/projects/homelab/', '/journal/architektur/', '/impressum/', '/datenschutz/', '/vault/'];
 
 test('all routes load, have one H1, no horizontal overflow or resource errors', async ({ page }) => {
   const errors = [];
@@ -27,8 +27,8 @@ test('keyboard skip link and project navigation work', async ({ page }) => {
   await expect(page.locator('#main-content')).toBeFocused();
   await page.getByRole('link',{name:'Projekte entdecken'}).click();
   await expect(page).toHaveURL(/\/projects\/$/);
-  await page.getByRole('link',{name:'JD Backup System'}).click();
-  await expect(page.getByRole('heading',{name:'JD Backup System',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'Vaultwarden'}).click();
+  await expect(page.getByRole('heading',{name:'Vaultwarden',exact:true})).toBeVisible();
 });
 
 test('certificate links resolve to actual PDF files', async ({ page, request }) => {

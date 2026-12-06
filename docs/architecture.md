@@ -12,7 +12,7 @@ Alternative: reines HTML erfordert manuelle Synchronisation vieler Seiten; eigen
 
 ## Informationsarchitektur
 
-Home, About, Skills, Projects (sechs dynamisch aus Daten generierte Detailseiten), Homelab, Roadmap, Certificates, Journal, Contact; zusätzlich Legal, Vault-Info und 404. Inhalte sind von Layout getrennt.
+Home, About, Skills, Projects (vier dynamisch aus Daten generierte Detailseiten), Homelab, Roadmap, Certificates, Journal, Contact; zusätzlich Legal, Vault-Info und 404. Inhalte sind von Layout getrennt.
 
 ```mermaid
 flowchart TD

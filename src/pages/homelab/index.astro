@@ -6,12 +6,12 @@ import Flow from '../../components/Flow.astro';
 <Base title="Homelab & Infrastructure" description="Abstrahierte Übersicht über Linux, Raspberry Pi, Docker, Netzwerkgrenzen und Sicherungsstrategien.">
   <SectionTitle index="04 / Infrastructure" title="Mein Homelab" description="Private Infrastruktur als Lernumgebung für Systemadministration, Netzwerke, Container und Datensicherung. Bewusst ohne Betriebsadressen, Zugangsdaten oder interne Konfigurationen." />
   <Flow label="Abstrahierter Zugriffspfad – keine Live-Topologie" steps={['Autorisierte Clients','Privater Remote-Zugang','Linux-Server','Containerisierte Dienste']} />
-  <Flow label="Abstrahiertes Sicherungskonzept" steps={['Anwendungsdaten','Sicherungsskript','Versionierte Sicherung','Restore-Prüfung']} />
+  <Flow label="Datensicherung – geplantes Konzept" steps={['Anwendungsdaten','Sicherungsskript','Versionierte Sicherung','Restore-Prüfung']} />
   <div class="grid two section">
     <article class="panel content"><h2>Compute &amp; OS</h2><p>Raspberry Pi und Debian Linux als dokumentierte Grundlage. Das Homelab dient dazu, Dienste, Dateisysteme, Rechte und Wartungsabläufe praktisch zu verstehen.</p></article>
     <article class="panel content"><h2>Container &amp; Self-hosting</h2><p>Docker Compose, persistente Volumes und ein privater Passwortmanager als konkretes Praxisprojekt. Keine öffentliche Admin-Schnittstelle.</p><a href="/projects/vaultwarden/">Vaultwarden Case Study →</a></article>
     <article class="panel content"><h2>Remote Access &amp; Netzwerk</h2><p>Kontrollierter Zugang über VPN und HTTPS-Reverse-Proxy. Das öffentliche Portfolio führt keine Erreichbarkeitsprüfungen privater Dienste aus.</p></article>
-    <article class="panel content"><h2>Backup &amp; Automation</h2><p>restic und Shell-Skripte zur Organisation versionierter Sicherungen. Wiederherstellungstests, Fehlerbehandlung und Betriebsdokumentation gehören zur Weiterentwicklung.</p><a href="/projects/backup/">Backup Case Study →</a></article>
+    <article class="panel content"><h2>Backup &amp; Automation</h2><p>Ein belastbares Sicherungssystem mit automatisierten Sicherungen und überprüfbaren Wiederherstellungstests ist ein zukünftiges Lernziel.</p></article>
   </div>
   <div class="section callout"><p>Diese Übersicht dokumentiert Architekturprinzipien, keinen aktuellen Betriebszustand. Monitoring, IaC und automatisierte Infrastrukturtests sind Lernziele.</p></div>
 </Base>
