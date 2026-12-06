@@ -28,6 +28,6 @@
     "eslint": "10.16.0",
     "eslint-plugin-astro": "3.2.3",
     "lighthouse": "13.7.0",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   }
 }
