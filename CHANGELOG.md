@@ -24,3 +24,8 @@
 
 ### Portfolio cleanup (2026-12-06)
 - JD-LifeHub / AuthService and JD Backup System removed from the public project catalog, generated detail pages, navigation and project evidence at the owner's request. Backup is a learning goal, not a finished system. Original repositories and historical Git records remain unchanged.
+
+### Repository cleanup (2026-12-06)
+- Removed obsolete duplicate HTML/CSS/JS and old portfolio prompt from main (preserved in archive/history).
+- Moved static resources to Astro's standard public/ directory without changing public URLs or original asset bytes; removed custom staging script.
+- Updated documentation and checks; no design changes, dependency upgrades or branch deletions.

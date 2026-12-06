@@ -24,4 +24,5 @@ async function walk(dir) {
   }
 }
 await walk('src');
+await walk('public/assets');
 if (!process.exitCode) console.log('New source: no configured secret or private-endpoint patterns found. Not a comprehensive secret scan.');

@@ -18,9 +18,8 @@ Home, About, Skills, Projects (vier dynamisch aus Daten generierte Detailseiten)
 flowchart TD
   A[Typed portfolio data] --> B[Astro pages and components]
   M[Markdown journal] --> B
-  P[Original public assets] --> C[Asset staging]
+  P[Static public directory] --> D[Static dist]
   B --> D[Static dist]
-  C --> D
   D --> E[Checks and preview artifact]
   E --> F[Approved GitHub Pages deployment]
 ```
@@ -38,3 +37,7 @@ Referenz: [Astro GitHub Pages](https://docs.astro.build/en/guides/deploy/github/
 ## Kontakt (2026-12-06)
 
 Das Formular erzeugt per lokalem JavaScript einen mailto-Entwurf; der Besucher sendet selbst im eigenen Mailprogramm. Kein POST, keine Formular-API, keine Speicherung und kein neuer Auftragsverarbeiter. Die CSP erlaubt ausschließlich auf /contact/ lokale Skripte und blockiert weiterhin Formular- und Netzwerkübermittlung. Direkter E-Mail-Link als Fallback. Ein echter Versand im Browser benötigt einen separaten Dienst und eine Datenschutzprüfung. Die Wohnanschrift wird auf ausdrücklichen Wunsch nicht veröffentlicht. Der rechtliche Release-Gate bleibt offen bis eine zulässige alternative Anschrift und die Rechtstexte geprüft sind.
+
+## Repository-Bereinigung
+
+Astro verwendet den Standardordner `public/` direkt. Die frühere Asset-Staging-Logik entfällt. Alte doppelte HTML/CSS/JS-Dateien und der überholte Portfolio-Prompt bleiben im Archivbranch und in der Git-Historie, nicht im aktuellen Quellbaum. Die öffentlichen Medien- und historischen Axiom-Downloadpfade bleiben unverändert. Das lokale Kontakt-Skript liegt unter `public/assets/contact-mail.mjs` und wird weiterhin gelintet und getestet.

@@ -44,21 +44,21 @@ test('local links resolve including anchors', async () => {
 });
 
 test('all 15 original PDF documents are present byte for byte and linked', async () => {
-  const source = 'assets/certificates';
+  const source = 'public/assets/certificates';
   const pdfs = (await readdir(source)).filter(f=>f.endsWith('.pdf'));
   const html = await readPage('certificates');
   assert.equal(pdfs.length,15);
   for (const file of pdfs) {
     const original = await readFile(join(source,file));
     assert.equal(original.subarray(0,5).toString(), '%PDF-');
-    assert.deepEqual(await readFile(join(dist,source,file)), original);
+    assert.deepEqual(await readFile(join(dist,'assets/certificates',file)), original);
     assert.ok(links(html).includes('/assets/certificates/' + file), file);
   }
 });
 
 test('domain, profile pictures and historical Axiom downloads survive', async () => {
   for (const file of ['CNAME','assets/images/profile-new.jpg','assets/images/profile-BnW.jpg','axiom/v1.1/install.sh','axiom/v1.2/install.sh','axiom/v1.2.1/install.sh']) {
-    assert.deepEqual(await readFile(join(dist,file)), await readFile(file), file);
+    assert.deepEqual(await readFile(join(dist,file)), await readFile(join('public',file)), file);
   }
   assert.equal((await readFile(join(dist,'CNAME'),'utf8')).trim(),'jd-schuldt.de');
   assert.match(await readFile(join(dist,'axiom/index.html'),'utf8'), /Projektarchiv/);
@@ -88,7 +88,7 @@ test('contact is local-only, with no network form submission', async () => {
   assert.match(html, /mailto:Kontakt@jd-schuldt.de/);
   assert.equal((html.match(/<script\b/g) ?? []).length, 1);
   assert.match(html, /src="\/assets\/contact-mail.mjs"/);
-  const { makeMailto } = await import('../src/scripts/contact-mail.mjs');
+  const { makeMailto } = await import('../public/assets/contact-mail.mjs');
   const url = new URL(makeMailto('mailto:Kontakt@jd-schuldt.de','J & D','Hi\r\nBcc: other@example.com','Grüße & ? #'));
   assert.equal(url.pathname, 'Kontakt@jd-schuldt.de');
   assert.equal(url.searchParams.get('subject'),'Hi  Bcc: other@example.com');
@@ -101,4 +101,13 @@ test('retired projects are absent from public navigation and sitemap', async () 
     assert.doesNotMatch(await readPage(route), /\/projects\/(?:backup|lifehub)\/|JD Backup System|JD-LifeHub|AuthService/i, route);
   }
   assert.doesNotMatch(await readFile(join(dist,'sitemap.xml'),'utf8'), /\/projects\/(?:backup|lifehub)\//);
+});
+
+test('public manifest icons and mail script resolve', async () => {
+  const manifest = JSON.parse(await readFile(join(dist,'manifest.webmanifest'),'utf8'));
+  for (const icon of manifest.icons) {
+    assert.ok((await stat(await target(icon.src))).isFile(), icon.src);
+  }
+  assert.deepEqual(await readFile(join(dist,'assets/contact-mail.mjs')),await readFile('public/assets/contact-mail.mjs'));
+  await assert.rejects(stat(join(dist,'assets/prompts/portfolio.md')), {code:'ENOENT'});
 });

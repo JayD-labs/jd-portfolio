@@ -7,11 +7,11 @@
     "node": ">=24.22.3 <25"
   },
   "scripts": {
-    "dev": "node scripts/prepare-assets.mjs && astro dev",
-    "build": "node scripts/prepare-assets.mjs && astro build",
+    "dev": "astro dev",
+    "build": "astro build",
     "preview": "astro preview",
-    "check": "node scripts/prepare-assets.mjs && astro check",
-    "lint": "eslint src scripts tests astro.config.mjs playwright.config.mjs eslint.config.mjs",
+    "check": "astro check",
+    "lint": "eslint src scripts tests public/assets/contact-mail.mjs astro.config.mjs playwright.config.mjs eslint.config.mjs",
     "test": "node --test tests/static.test.mjs",
     "test:browser": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
