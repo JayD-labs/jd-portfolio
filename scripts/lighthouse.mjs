@@ -18,7 +18,7 @@ try {
   for (const [name,route] of [['home','/'],['projects','/projects/'],['certificates','/certificates/']]) {
     const path = output + '/' + name + '.json';
     const result = await new Promise((resolve,reject) => {
-      const child = spawn(process.execPath,['node_modules/lighthouse/cli/index.js',origin+route,'--quiet','--output=json','--output-path='+path,'--chrome-path='+chromium.executablePath(),'--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--only-categories=performance,accessibility,best-practices,seo'],{stdio:'inherit'});
+      const child = spawn(process.execPath,['node_modules/lighthouse/cli/index.js',origin+route,'--quiet','--output=json','--output-path='+path,'--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--only-categories=performance,accessibility,best-practices,seo'],{stdio:'inherit',env:{...process.env,CHROME_PATH:chromium.executablePath()}});
       child.on('error',reject); child.on('exit',resolve);
     });
     if (result !== 0) throw new Error('Lighthouse failed for ' + route);
