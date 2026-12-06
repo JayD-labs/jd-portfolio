@@ -1,0 +1,22 @@
+# Changelog
+
+## [2.0.0] – Review (2026-12-06)
+
+### Added
+- Engineering-Profil mit neun Hauptbereichen, sechs Case Studies, abstrahierten Architekturdiagrammen und rechtlichen Entwürfen.
+- Typisierte Inhaltsdaten, zentrales Dark-Mode-Designsystem und Markdown-ADR.
+- Statischer Build, Lint, Type Check, Link-/Asset-Tests, Playwright und axe, Lighthouse, Dependency- und Quellcodeprüfungen.
+- Feature-Branch-Review, Pages-Delivery-Gate, Dependabot, lokale Docker-Vorschau und Entwicklungsdokumentation.
+
+### Changed
+- Berufliches Ziel von allgemeinem IT-Support auf DevOps Engineering ausgerichtet.
+- Browserseitig geladene Layouts durch statisch generierte Komponenten ersetzt (V2).
+- Private Dienstabfrage durch eine statische, abstrahierte Informationsseite ersetzt.
+- Historische Axiom-Installer nicht als aktuelle Veröffentlichung beworben.
+
+### Preserved
+- Originalzertifikate, Bilder, Domain-Konfiguration und alte Axiom-Kompatibilitätspfade.
+- Alte Website-Quelldateien und Ausgangscommit als Rückfalloption.
+
+### Release
+- Kein Produktionsrelease. Rechtliche Prüfung, manuelle Freigabe und Pages-Migration ausstehend.

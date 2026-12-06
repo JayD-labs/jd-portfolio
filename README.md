@@ -1,102 +1,73 @@
-# JD Portfolio
+# JD Portfolio – DevOps Engineering
 
-**Persönliches IT-Portfolio mit Fokus auf IT-Support, Python und Linux.**
+Persönliches Engineering-Portfolio von Justin-Daniel Schuldt. Es dokumentiert den IT-Quereinstieg, eigene Praxisprojekte, Nachweise und die DevOps-Lernroadmap.
 
-🌐 **Live-Demo:** [jd-schuldt.de](https://jd-schuldt.de) · **Quellcode:** [JayD-labs/jd-portfolio](https://github.com/JayD-labs/jd-portfolio)
+[Produktive Website](https://jd-schuldt.de/) · [GitHub Actions – tatsächliche Prüfläufe](https://github.com/JayD-labs/jd-portfolio/actions) · [Microsoft Learn](https://learn.microsoft.com/de-de/users/justindanielschuldt-7930/achievements)
 
-## Projekt und Ziel
+> **V2.0 Review:** Diese Version ist für einen separaten Feature-Branch vorgesehen. Die bestehende Produktion bleibt bis zur Eigentümerfreigabe unverändert. Kein Live-Status wird simuliert. Entwicklung und Redesign erfolgen KI-unterstützt; die persönliche Einarbeitung und Nachvollziehbarkeit der Implementierung bleiben Teil des Lernwegs.
 
-Die Website dokumentiert meinen Weg in die IT mit Fokus auf IT-Support, Python und Linux: praktische Erfahrungen, Lernfortschritt, Zertifikatsnachweise sowie eigene Projekte. Das Portfolio selbst dient zusätzlich als nachvollziehbares Projekt für HTML, CSS, JavaScript und Git/GitHub.
+![Engineering CI – Feature-Branch](https://github.com/JayD-labs/jd-portfolio/actions/workflows/ci.yml/badge.svg?branch=feat%2Fdevops-portfolio-v2)
 
-Die erste Version entstand als eigenständiges Lernprojekt mit HTML und CSS. Für Version 2 habe ich Anforderungen, Inhalte und Designvorgaben definiert und das Portfolio mit KI-Unterstützung überarbeitet. Generierte Lösungen prüfe, verstehe und passe ich im weiteren Entwicklungsprozess an. Der zugehörige [Redesign-Prompt](assets/prompts/portfolio.md) ist im Repository dokumentiert.
+## Stack
 
-## Technologien
+Astro (statisch), TypeScript, eigenes CSS, Markdown, npm-Lockfile, ESLint, Playwright, axe-core, Lighthouse und GitHub Actions. Node.js-Version siehe `.nvmrc`. Kein öffentliches Backend, kein eigenes Analytics oder Kontaktformular.
 
-| Bereich | Im Portfolio verwendet für |
-| --- | --- |
-| HTML5 | Seitenstruktur, Inhalte und semantische Elemente |
-| CSS3 | Responsives Layout, Design-Tokens, Dark-/Light-Mode und Animationen |
-| Vanilla JavaScript | Navigation, Theme-Umschaltung, Akkordeons und dynamische Komponenten |
-| Web App Manifest | App-Metadaten, Icons und eigenständiger Anzeigemodus beim Hinzufügen zum Startbildschirm |
-| Git und GitHub | Versionsverwaltung und öffentliche Projektdokumentation |
-| GitHub Pages und eigene Domain | Veröffentlichung unter `jd-schuldt.de` |
-
-**Abgrenzung:** Python, FastAPI, SQLite, Docker, Linux und restic werden im Portfolio als Lern- oder Projektthemen vorgestellt, sind aber **nicht** Teil des Technologie-Stacks dieser Website. Das Repository enthält eine statische Frontend-Website ohne eigenes Backend oder Build-System. Das vorhandene Web App Manifest allein bedeutet nicht, dass Offline-Nutzung über einen Service Worker implementiert ist.
-
-## Seiten und Funktionen
-
-### Startseite (`/`)
-
-- **Hero und Über mich:** Vorstellung, Profilbild, Lernweg und Links zu Projekten und GitHub.
-- **Skills & Technologien:** Übersicht der auf der Website dargestellten Kenntnisse und Erfahrungsstände.
-- **Zertifikate & Nachweise:** Kurs- und Badge-Nachweise als verlinkte PDFs, darunter Python-Grundlagen, Python-Programme, AI Prompting sowie HTML/CSS. Ausklappbare Bereiche gruppieren einzelne Kurs-Badges.
-- **Projekte:** Präsentation eigener Arbeiten und Verweise auf weiterführende Projektinformationen.
-- **Prompts:** Dokumentation der KI-gestützten Arbeit am Portfolio.
-
-### Gemeinsames Layout und Interaktionen
-
-- Header und Footer werden über `components.js` per `fetch()` aus `components/header.html` und `components/footer.html` in die Seiten geladen.
-- Responsive Top-Navigation mit ein- und ausklappbarem Menü auf kleineren Bildschirmen; zusätzliche Abschnittsnavigation auf größeren Bildschirmen.
-- Dark-/Light-Mode mit Speicherung der Auswahl in `localStorage`.
-- Akkordeons mit `aria-expanded` und zugeordneten Inhaltsbereichen, Skip-Link, sichtbare Tastatur-Fokuszustände und Berücksichtigung reduzierter Bewegung bei Scroll-Effekten.
-- Scroll-basierte Einblendeffekte, Hervorhebung des aktiven Abschnitts und Schaltfläche zum Zurückspringen an den Seitenanfang.
-
-Diese Angaben beschreiben die im Quellcode vorgesehenen Funktionen; sie ersetzen keinen vollständigen Browser- oder Accessibility-Test.
-
-### Vault-Seite (`/vault/`)
-
-Eine separate Infoseite für meinen privat betriebenen Vaultwarden-Dienst. `vault/vault.js` prüft die Erreichbarkeit über den `/healthz`-Endpunkt, zeigt Prüf-, Online- oder Offline-Status und ermöglicht bei erfolgreicher Prüfung die Weiterleitung zum Vault. **Der Passwortmanager ist kein Bestandteil dieses öffentlichen Repositories und bleibt über mein privates VPN zugänglich.** Eine fehlgeschlagene Browseranfrage kann neben fehlender VPN-Verbindung auch andere Ursachen haben.
-
-### Impressum-Vorlage (`/impressum/`)
-
-Die verlinkte Seite ist derzeit **nur eine ausdrücklich unvollständige Vorlage mit Platzhaltern**, kein fertig ausgefülltes Impressum. Vor der rechtlichen Nutzung müssen die erforderlichen Angaben geprüft und ergänzt werden.
-
-## Projektstruktur
-
-```text
-jd-portfolio/
-├── assets/
-│   ├── certificates/       # Verlinkte Kurs- und Badge-PDFs
-│   ├── icons/              # Website- und App-Icons
-│   ├── images/             # Bildmaterial, darunter das Profilbild
-│   └── prompts/
-│       └── portfolio.md    # Anforderungen und Prompt zum Redesign
-├── components/
-│   ├── header.html         # Gemeinsame Navigation
-│   └── footer.html         # Gemeinsamer Footer
-├── impressum/
-│   └── index.html          # Unvollständige Impressum-Vorlage
-├── vault/
-│   ├── index.html          # Vault-Infoseite
-│   ├── vault.css           # Seitenspezifische Gestaltung
-│   └── vault.js            # Erreichbarkeitsprüfung
-├── index.html              # Portfolio-Startseite
-├── style.css               # Layout und Komponenten-Styling
-├── jd-design-tokens.css    # Farben, Abstände und Theme-Tokens
-├── script.js               # Frontend-Interaktionen
-├── components.js           # Dynamisches Laden von Header und Footer
-├── manifest.webmanifest    # Web-App-Metadaten und Icons
-├── CNAME                   # Eigene Domain
-├── .gitignore
-└── README.md
-```
-
-Die Übersicht zeigt die zentralen Dateien und Ordner; einzelne Mediendateien und Zertifikate sind zugunsten der Lesbarkeit zusammengefasst.
-
-## Lokal ausführen
-
-Es ist kein Paketmanager und kein Build-Schritt erforderlich. Für die Entwicklung wird ein **lokaler HTTP-Server** benötigt, da Header und Footer mit `fetch()` unter absoluten Pfaden (`/components/...`) geladen werden. Das direkte Öffnen von `index.html` über `file://` ist daher nicht ausreichend.
+## Lokal starten
 
 ```bash
-git clone https://github.com/JayD-labs/jd-portfolio.git
-cd jd-portfolio
-python3 -m http.server 8000
+nvm use
+npm ci
+npm run dev
 ```
 
-Anschließend `http://localhost:8000/` im Browser öffnen. Python dient hier **nur als lokaler Entwicklungsserver**, nicht als Laufzeittechnologie der Website. Die Vault-Statusprüfung benötigt zusätzlich den passenden privaten Netzwerkzugang und kann lokal oder ohne VPN erwartungsgemäß fehlschlagen.
+Die lokale Entwicklung läuft standardmäßig auf Port 4321. Für einen produktionsähnlichen Build:
 
-## Entwicklungsstand
+```bash
+npm run build
+npm run preview
+```
 
-Das Portfolio ist unter der eigenen Domain veröffentlicht und wird als Lern- und Präsentationsprojekt fortlaufend erweitert. Version 2 umfasst das responsive Redesign, eine mehrseitige Struktur mit gemeinsamen Layout-Komponenten, interaktive Frontend-Funktionen, den Zertifikatsbereich und die separate Vault-Infoseite. Die Impressum-Seite ist weiterhin eine unvollständige Vorlage.
+## Qualitätssicherung
 
-Die dokumentierten Lernstände und Projekte beziehen sich auf die Portfolio-Inhalte; aus ihrer Erwähnung folgt nicht, dass deren Software in dieser Website implementiert ist.
+```bash
+npm run lint
+npm run check
+npm test
+npm run security
+node scripts/security-check.mjs
+npx playwright install chromium
+npm run test:browser
+npm run lighthouse
+```
+
+Vor `npm test` und Browsertests muss `npm run build` ausgeführt werden. Auf Linux können Chromium-Systembibliotheken erforderlich sein. CI installiert sie. Lighthouse prüft drei Routen gegen 90/100 je Kategorie; automatisierte Accessibility-Tests ersetzen keine manuelle Prüfung.
+
+Docker für lokale Vorschau: `docker compose up --build` (nur localhost). Node-Image und Workflow-Aktionen werden versioniert gepflegt; Docker-Build ist zusätzlich separat zu verifizieren.
+
+## Aufbau
+
+| Pfad | Zweck |
+| --- | --- |
+| `src/pages/` | Statische Routen, Case Studies, Markdown-Journal |
+| `src/layouts/`, `src/components/` | Wiederverwendbare Layouts und Bausteine |
+| `src/data/portfolio.ts` | Projekt-, Skill-, Roadmap- und Zertifikatsdaten |
+| `src/styles/` | Zentrale Design-Tokens und CSS |
+| `assets/`, `axiom/` | Bestehende Medien, Nachweise und historische Kompatibilitätspfade |
+| `scripts/`, `tests/` | Build-Staging, Sicherheits- und Qualitätsprüfungen |
+| `dist/` | Generiertes, auslieferbares Artefakt (nicht committen) |
+| `.github/` | CI/CD, Dependabot und Vorlagen |
+| `docs/` | Architektur, Entwicklung, Deployment, Roadmap |
+
+Die alten HTML/CSS/JS-Quelldateien bleiben für die Übergangsphase im Repository. Astro baut die neue Oberfläche aus `src/` und kopiert nur die ausgewählten öffentlichen Ressourcen. Der alte Vault-Live-Check wird nicht in das neue Artefakt übernommen. Historische Axiom-Installer bleiben an ihren vorhandenen Pfaden unverändert, werden aber nicht als aktuelle öffentliche Freigabe dargestellt.
+
+## Veröffentlichung
+
+Der Workflow prüft Feature-Branches und Pull Requests. Nur ein erfolgreicher Main-Lauf darf ein Pages-Artefakt deployen, wenn die expliziten Flags in `release-policy.json` nach Prüfung und Eigentümerfreigabe gesetzt wurden. Die GitHub-Pages-Quelle muss nach Freigabe auf **GitHub Actions** eingestellt werden. Siehe [Deployment](docs/deployment.md).
+
+## Dokumentation
+
+[Architektur](docs/architecture.md) · [Entwicklung](docs/development.md) · [Deployment und Rollback](docs/deployment.md) · [Roadmap](docs/roadmap.md) · [Audit und Quellen](docs/repository-audit.md) · [Mitwirken](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+
+## Inhalte & Verantwortung
+
+Keine erfundene Berufserfahrung, kein simuliertes Monitoring und keine privaten Infrastrukturadressen in neuen Seiten. Die PDF-Nachweise und Bilder sind personenbezogene Originalressourcen; ihre Bereitstellung dient der persönlichen Präsentation. Bestehende Nachweise und Referenzen werden nicht in neue Qualifikationen umgedeutet. Impressum und Datenschutz sind bis zur rechtlichen Prüfung ausdrücklich Entwürfe. Keine allgemeine Lizenz für personenbezogene Medien angenommen.
