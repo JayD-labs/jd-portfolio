@@ -3,6 +3,7 @@
 ## [2.0.0] – Review (2026-12-06)
 
 ### Added
+- Lokales Kontaktformular mit E-Mail-Entwurf, explizitem Mailprogramm-Hinweis und Tests; keine externe Formularverarbeitung.
 - Engineering-Profil mit neun Hauptbereichen, sechs Case Studies, abstrahierten Architekturdiagrammen und rechtlichen Entwürfen.
 - Typisierte Inhaltsdaten, zentrales Dark-Mode-Designsystem und Markdown-ADR.
 - Statischer Build, Lint, Type Check, Link-/Asset-Tests, Playwright und axe, Lighthouse, Dependency- und Quellcodeprüfungen.

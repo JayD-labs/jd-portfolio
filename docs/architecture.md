@@ -34,3 +34,7 @@ Anthrazit, dunkles Waldgrün, entsättigter heller Grün-Akzent. Systemschriften
 Die öffentliche Website ist kein Homelab-Monitoring und enthält keine privaten Endpunkte. Status und Skill-Stufen beschreiben dokumentierte Erkenntnisse. Keine CDN-Skripte, keine Cookies durch neuen Frontend-Code. Statische Hosting- und historische Inhalte müssen separat rechtlich und sicherheitstechnisch geprüft werden.
 
 Referenz: [Astro GitHub Pages](https://docs.astro.build/en/guides/deploy/github/), [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+## Kontakt (2026-12-06)
+
+Das Formular erzeugt per lokalem JavaScript einen mailto-Entwurf; der Besucher sendet selbst im eigenen Mailprogramm. Kein POST, keine Formular-API, keine Speicherung und kein neuer Auftragsverarbeiter. Die CSP erlaubt ausschließlich auf /contact/ lokale Skripte und blockiert weiterhin Formular- und Netzwerkübermittlung. Direkter E-Mail-Link als Fallback. Ein echter Versand im Browser benötigt einen separaten Dienst und eine Datenschutzprüfung. Die Wohnanschrift wird auf ausdrücklichen Wunsch nicht veröffentlicht. Der rechtliche Release-Gate bleibt offen bis eine zulässige alternative Anschrift und die Rechtstexte geprüft sind.

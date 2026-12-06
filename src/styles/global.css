@@ -127,3 +127,12 @@ dd { margin: 0; color: var(--white); font-size: .95rem; }
 }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.contact-form { display: grid; gap: .65rem; min-width: 0; align-content: start; }
+.contact-form label { color: var(--text); font-weight: 600; }
+.contact-form input, .contact-form textarea { width: 100%; min-width: 0; padding: .8rem; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: .4rem; font: inherit; }
+.contact-form textarea { resize: vertical; }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.contact-form p { font-size: .85rem; }
+.contact-form button { width: fit-content; font-family: inherit; cursor: pointer; }
+.contact-form button:disabled { opacity: .6; cursor: not-allowed; }

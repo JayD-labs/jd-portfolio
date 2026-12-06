@@ -14,3 +14,5 @@ for (const name of ['CNAME', 'manifest.webmanifest']) {
 // Public historical Axiom URLs remain available. The entry page explicitly
 // distinguishes historical installers from the current public project.
 await copyFile('src/legacy/axiom.html', resolve(target, 'axiom/index.html'));
+
+await copyFile('src/scripts/contact-mail.mjs', resolve(target, 'assets/contact-mail.mjs'));

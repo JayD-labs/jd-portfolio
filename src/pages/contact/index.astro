@@ -3,12 +3,30 @@ import Base from '../../layouts/Base.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import { profile } from '../../data/portfolio';
 ---
-<Base title="Kontakt" description="Kontakt zu Justin-Daniel Schuldt, GitHub und LinkedIn.">
+<Base title="Kontakt" description="Kontakt zu Justin-Daniel Schuldt, GitHub und LinkedIn." contactScript>
   <SectionTitle index="08 / Contact" title="Kontakt aufnehmen." description="Ich freue mich über Austausch zu technischen Projekten, Lernmöglichkeiten und beruflichen Einstiegsperspektiven im IT- und DevOps-Umfeld." />
   <div class="grid two">
-    <article class="panel content"><h2>E-Mail</h2><p>Direkter Kontakt ohne Tracking-Formular.</p><a href={'mailto:' + profile.email}>{profile.email}</a></article>
-    <article class="panel content"><h2>GitHub</h2><p>Quellcode, Projektdokumentation und Versionsgeschichte.</p><a href={profile.github}>JayD-labs auf GitHub ↗</a></article>
-    <article class="panel content"><h2>LinkedIn</h2><p>Beruflicher Austausch und Vernetzung.</p><a href={profile.linkedin}>LinkedIn-Profil ↗</a></article>
-    <article class="panel content"><h2>Microsoft Learn</h2><p>Erworbene Lernnachweise.</p><a href={profile.learn}>Microsoft Learn-Profil ↗</a></article>
+    <article class="panel content">
+      <h2>Nachricht schreiben</h2>
+      <p id="contact-help">Das Formular erstellt eine E-Mail in deinem Mailprogramm. Dort kannst du sie prüfen und selbst absenden. Die Website übermittelt oder speichert deine Eingaben nicht.</p>
+      <form id="contact-form" class="contact-form" method="post" action={'mailto:' + profile.email} aria-describedby="contact-help">
+        <label for="contact-name">Name (optional)</label>
+        <input id="contact-name" name="name" autocomplete="name" maxlength="100" />
+        <label for="contact-subject">Betreff</label>
+        <input id="contact-subject" name="subject" required maxlength="120" />
+        <label for="contact-message">Nachricht</label>
+        <textarea id="contact-message" name="message" rows="6" required maxlength="1500"></textarea>
+        <p>Bitte keine sensiblen Daten eingeben. Hinweise zur Verarbeitung findest du unter <a href="/datenschutz/">Datenschutz</a>.</p>
+        <button type="submit" class="button primary" disabled>E-Mail öffnen</button>
+        <noscript><p>Ohne JavaScript nutze bitte den direkten E-Mail-Link.</p></noscript>
+      </form>
+    </article>
+    <div class="grid">
+      <article class="panel content"><h2>E-Mail</h2><p>Direkter Kontakt, auch ohne Formular.</p><a id="contact-email" href={'mailto:' + profile.email}>{profile.email}</a></article>
+      <article class="panel content"><h2>GitHub</h2><p>Quellcode, Projektdokumentation und Versionsgeschichte.</p><a href={profile.github}>JayD-labs auf GitHub ↗</a></article>
+      <article class="panel content"><h2>LinkedIn</h2><p>Beruflicher Austausch und Vernetzung.</p><a href={profile.linkedin}>LinkedIn-Profil ↗</a></article>
+      <article class="panel content"><h2>Microsoft Learn</h2><p>Erworbene Lernnachweise.</p><a href={profile.learn}>Microsoft Learn-Profil ↗</a></article>
+    </div>
   </div>
+  <script is:inline src="/assets/contact-mail.mjs" type="module"></script>
 </Base>

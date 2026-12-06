@@ -23,7 +23,7 @@ test('all 19 portfolio routes have metadata, a single H1, a skip link and CSP', 
     assert.match(html, /rel="canonical"/, route);
     assert.match(html, /href="#main-content"/, route);
     assert.match(html, /http-equiv="Content-Security-Policy"/i, route);
-    assert.doesNotMatch(html, /<script\b/i, route);
+    if (route !== 'contact') assert.doesNotMatch(html, /<script\b/i, route);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
     assert.equal(new Set(ids).size, ids.length, 'duplicate ids: ' + route);
   }
@@ -67,7 +67,8 @@ test('domain, profile pictures and historical Axiom downloads survive', async ()
 test('new pages contain no client-side telemetry or private service endpoints', async () => {
   for (const route of routes) {
     const html = await readPage(route);
-    assert.doesNotMatch(html,/vault\.jd-schuldt\.de|\b192\.168\.\d+\.\d+|\b10\.\d+\.\d+\.\d+|\b172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+|<iframe\b|<form\b|googletagmanager|google-analytics|<script\b/i,route);
+    assert.doesNotMatch(html,/vault\.jd-schuldt\.de|\b192\.168\.\d+\.\d+|\b10\.\d+\.\d+\.\d+|\b172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+|<iframe\b|googletagmanager|google-analytics/i,route);
+    if (route !== 'contact') assert.doesNotMatch(html, /<form\b|<script\b/i, route);
   }
 });
 
@@ -77,4 +78,20 @@ test('sitemap, robots and not-found output exist', async () => {
   assert.doesNotMatch(sitemap, /\/vault\/|\/impressum\/|\/datenschutz\//);
   assert.match(await readFile(join(dist,'robots.txt'),'utf8'), /Sitemap: https:\/\/jd-schuldt\.de\/sitemap\.xml/);
   assert.match(await readFile(join(dist,'404.html'),'utf8'),/Seite nicht gefunden/);
+});
+
+test('contact is local-only, with no network form submission', async () => {
+  const html = await readPage('contact');
+  assert.match(html, /form-action 'none'/);
+  assert.match(html, /connect-src 'none'/);
+  assert.match(html, /script-src 'self'/);
+  assert.match(html, /mailto:Kontakt@jd-schuldt.de/);
+  assert.equal((html.match(/<script\b/g) ?? []).length, 1);
+  assert.match(html, /src="\/assets\/contact-mail.mjs"/);
+  const { makeMailto } = await import('../src/scripts/contact-mail.mjs');
+  const url = new URL(makeMailto('mailto:Kontakt@jd-schuldt.de','J & D','Hi\r\nBcc: other@example.com','Grüße & ? #'));
+  assert.equal(url.pathname, 'Kontakt@jd-schuldt.de');
+  assert.equal(url.searchParams.get('subject'),'Hi  Bcc: other@example.com');
+  assert.equal(url.searchParams.get('body'),'Name: J & D\r\n\r\nGrüße & ? #');
+  assert.equal(url.searchParams.has('bcc'),false);
 });

@@ -5,7 +5,7 @@ export const profile = {
   repository: 'https://github.com/JayD-labs/jd-portfolio',
   linkedin: 'https://www.linkedin.com/in/justin-daniel-schuldt-23577b3b0/',
   learn: 'https://learn.microsoft.com/de-de/users/justindanielschuldt-7930/achievements',
-  email: 'kontakt@jd-schuldt.de',
+  email: 'Kontakt@jd-schuldt.de',
 } as const;
 
 export type Level = 'Praxis' | 'Grundlagen' | 'Lernziel';

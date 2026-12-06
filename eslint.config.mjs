@@ -11,5 +11,6 @@ export default [
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { process:'readonly', console:'readonly', Buffer:'readonly', URL:'readonly', fetch:'readonly', setTimeout:'readonly' } },
     rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }], 'no-undef':'error', 'no-unreachable':'error', 'no-dupe-keys':'error', 'no-var':'error', 'prefer-const':'error', eqeqeq:'error' }
   },
+  { files: ['src/scripts/contact-mail.mjs'], languageOptions: { globals: { document:'readonly', FormData:'readonly' } } },
   { files: ['tests/browser/**/*.mjs'], languageOptions: { globals: { document:'readonly', window:'readonly', getComputedStyle:'readonly' } } }
 ];

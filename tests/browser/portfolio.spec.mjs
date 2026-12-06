@@ -57,3 +57,28 @@ test('reduced motion is respected and preview screenshot is generated', async ({
   expect(await page.locator('.button').first().evaluate(element=>getComputedStyle(element).transitionDuration)).toBe('0s');
   await page.screenshot({path:testInfo.outputPath('home.png'),fullPage:true});
 });
+
+test('contact prepares an encoded mail draft without sending', async ({ page }) => {
+  await page.goto('/contact/');
+  await page.evaluate(() => {
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (link?.href.startsWith('mailto:') && link.href.includes('?subject=')) {
+        event.preventDefault();
+        document.body.dataset.testMail = link.href;
+      }
+    });
+  });
+  const button = page.getByRole('button', {name:'E-Mail öffnen'});
+  await expect(button).toBeEnabled();
+  await button.click();
+  await expect(page.locator('body')).not.toHaveAttribute('data-test-mail', /mailto:/);
+  await page.getByLabel('Name (optional)',{exact:true}).fill('Test & Name');
+  await page.getByLabel('Betreff',{exact:true}).fill('Anfrage & Projekt');
+  await page.getByLabel('Nachricht',{exact:true}).fill('Grüße #1');
+  await button.click();
+  const uri = new URL(await page.locator('body').getAttribute('data-test-mail'));
+  expect(uri.pathname).toBe('Kontakt@jd-schuldt.de');
+  expect(uri.searchParams.get('subject')).toBe('Anfrage & Projekt');
+  expect(uri.searchParams.get('body')).toContain('Grüße #1');
+});
