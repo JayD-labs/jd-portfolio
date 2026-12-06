@@ -20,4 +20,4 @@
 - Alte Website-Quelldateien und Ausgangscommit als Rückfalloption.
 
 ### Release
-- Kein Produktionsrelease. Rechtliche Prüfung, manuelle Freigabe und Pages-Migration ausstehend.
+- Eigentümerfreigabe erteilt; Pages-Quelle laut Eigentümer auf GitHub Actions umgestellt. Rechtstexte technisch konkretisiert. Dokumentierte versionsbezogene Freigabe trotz offener rechtlicher Prüfung und fehlender ladungsfähiger Anschrift. Veröffentlichung nur nach erfolgreicher CI.

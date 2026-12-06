@@ -3,11 +3,13 @@ import Base from '../../layouts/Base.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import { profile } from '../../data/portfolio';
 ---
-<Base title="Impressum – unvollständiger Entwurf" description="Anbieterangaben zur persönlichen Website. Rechtliche Prüfung steht aus." noindex>
-  <SectionTitle index="Legal / Entwurf" title="Impressum" />
+<Base title="Impressum" description="Anbieter und Kontakt des persönlichen Engineering-Portfolios." noindex>
+  <SectionTitle index="Legal / Information" title="Impressum" />
   <div class="content">
-    <div class="callout"><p><strong>Vor Freigabe zu prüfen:</strong> Die ladungsfähige Anschrift ist wie in der bisherigen Website noch nicht angegeben. Sofern eine Anbieterkennzeichnungspflicht besteht, ist das Impressum daher unvollständig.</p></div>
-    <h2>Angaben zum Anbieter</h2><p>{profile.name}</p>
-    <h2>Kontakt</h2><p><a href={'mailto:' + profile.email}>{profile.email}</a></p>
+    <h2>Anbieter</h2><p>{profile.name}<br />JD Engineering – persönliches Portfolio</p>
+    <h2>Kontakt</h2><p>E-Mail: <a href={'mailto:' + profile.email}>{profile.email}</a><br /><a href="/contact/">Kontaktformular</a></p>
+    <h2>Zweck der Website</h2><p>Diese Website dokumentiert persönliche IT-Projekte, Lernfortschritte und berufliche Interessen. Sie bietet keinen Online-Shop und keine kostenpflichtigen Leistungen an.</p>
+    <h2>Inhalte und externe Verweise</h2><p>Die Inhalte werden nach bestem Wissen erstellt und können sich im Zuge der Projektentwicklung ändern. Externe Links führen zu eigenständigen Angeboten Dritter. Hinweise auf Fehler oder Rechtsverletzungen können über die oben genannte E-Mail-Adresse mitgeteilt werden.</p>
+    <div class="callout"><p>Eine ladungsfähige Anschrift ist derzeit nicht angegeben. Die Anbieterkennzeichnung ist insoweit noch unvollständig.</p></div>
   </div>
 </Base>

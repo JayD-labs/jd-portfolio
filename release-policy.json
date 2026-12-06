@@ -1,4 +1,9 @@
 {
   "legalReviewed": false,
-  "ownerApproved": true
+  "ownerApproved": true,
+  "ownerRequestedReleaseWithOpenLegalReview": {
+    "version": "2.0.0",
+    "date": "2026-12-06",
+    "reason": "Owner explicitly requested publication after being informed that the alternative service address and legal review remain outstanding. This does not establish legal compliance."
+  }
 }

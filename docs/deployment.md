@@ -32,3 +32,7 @@ Feature-Pushes und Pull Requests führen die Qualitätsprüfung durch. Das Artef
 - [Astro GitHub Pages](https://docs.astro.build/en/guides/deploy/github/)
 - [§5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html)
 - [DSGVO, Art. 13](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679)
+
+## Release decision 2026-12-06
+
+The owner explicitly requested public deployment of 2.0.0 after being informed that the address requirement and legal review remain outstanding. The owner prohibits publication of their home address. The legal pages now reflect the documented technical implementation and acknowledge remaining gaps. No address has been invented and no legal approval is asserted. The release gate retains legalReviewed=false and permits only the explicitly documented version-specific exception, alongside ownerApproved=true. A future version needs its own approval or completed legal review. This exception is not a determination of compliance; a valid alternative service address, provider details, retention practices and legal review remain necessary. The owner confirmed Pages source was switched to GitHub Actions. Production still requires successful CI and deployment.
