@@ -1,8 +1,13 @@
 {
-  "ownerApproved": false,
+  "ownerApproved": true,
   "legalReviewed": false,
-  "legacyReviewed": false,
+  "legacyReviewed": true,
   "domainVerified": false,
-  "liveDemoVerified": false,
-  "oldWorkerChecked": false
+  "liveDemoVerified": true,
+  "oldWorkerChecked": false,
+  "initialReleaseApproval": {
+    "date": "2026-12-14",
+    "parentCommit": "4cb53c71f346ac1311ef46ef7229eb001e10c127",
+    "scope": "One-time initial public deployment; owner explicitly approved despite the disclosed missing address and incomplete legal review. No private address. Legacy retirement accepted; Pages settings and DNS check reported by owner. Independent domain ownership verification, old browser registration inspection and manual device installation tests remain open."
+  }
 }

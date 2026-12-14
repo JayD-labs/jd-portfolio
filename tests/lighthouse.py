@@ -15,13 +15,11 @@ LIMITS = {'performance': 0.90, 'accessibility': 0.95,
 
 def audit(url, mode):
     report = REPORTS / mode
-    # robots.txt is intentionally private-preview only; production indexing is
-    # reviewed at release. The other SEO checks must still pass.
+    # Audit indexing as well as the other SEO checks on release.
     args = ['npx', '--yes', 'lighthouse@13.8.0', url,
             '--chrome-flags=--headless --no-sandbox', '--quiet',
             '--output=json', '--output=html', f'--output-path={report}',
-            '--only-categories=performance,accessibility,best-practices,seo',
-            '--skip-audits=is-crawlable']
+            '--only-categories=performance,accessibility,best-practices,seo']
     if mode == 'desktop':
         args.append('--preset=desktop')
     if os.name == 'nt':

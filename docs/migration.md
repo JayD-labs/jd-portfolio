@@ -28,3 +28,7 @@ Beide gelesenen Repository-Bäume enthielten keinen Service Worker; alte Standar
 ## Teststatus vor Push
 
 Lokale statische Prüfungen der Clean Edition erfolgreich. Chromium-Navigation lokal durch Systemrichtlinie blockiert, Lighthouse-Download wegen DNS-Auflösung der npm-Registry nicht möglich. CI soll die vollständigen Tests ausführen. Echte iPhone- und Edge-Installation offen. Release-Flags bleiben false. Icons wurden für den API-Transfer auf vier Farben optimiert, bei gleichen Abmessungen.
+
+## Initial release approval · 14.12.2026
+
+JD explicitly approved the live deployment despite the disclosed address gap. No private address is published; legalReviewed stays false. The owner reported successful Pages DNS check and HTTPS configuration; independent ownership and browser checks remain outstanding. A one-time push-triggered release is restricted to the preceding commit 4cb53c71f346ac1311ef46ef7229eb001e10c127, with full CI required. Future deployments remain manual with the strict gate and repository variable. Indexing is enabled and checked by Lighthouse. DNS and the old repo remain untouched.
