@@ -1,0 +1,42 @@
+{
+  "main": [
+    "assets/certificates/barrierefreiheit-html.pdf",
+    "assets/certificates/css-grundlagen.pdf",
+    "assets/certificates/html-css-anfaenger-zertifikat.pdf",
+    "assets/certificates/html-grundkenntnisse.pdf",
+    "assets/certificates/microsoft-ai-prompting.pdf",
+    "assets/certificates/python-abfragen.pdf",
+    "assets/certificates/python-daten.pdf",
+    "assets/certificates/python-first-code.pdf",
+    "assets/certificates/python-grundlagen.pdf",
+    "assets/certificates/python2-def.pdf",
+    "assets/certificates/python2-dict-list.pdf",
+    "assets/certificates/python2-grundlagen2.pdf",
+    "assets/certificates/python2-read-write.pdf",
+    "assets/certificates/python2-schleifen.pdf",
+    "assets/certificates/vsc-py-pip-grundlagen.pdf",
+    "assets/icons/IMG_2291.png",
+    "assets/icons/IMG_2292.png",
+    "assets/icons/IMG_2293.png",
+    "assets/icons/jd-icon.svg",
+    "assets/images/profile-BnW.jpg",
+    "assets/images/profile-new.jpg",
+    "assets/images/profile-web.webp",
+    "assets/contact-mail.mjs",
+    "axiom/index.html",
+    "axiom/privacy.html",
+    "axiom/support.html",
+    "axiom/terms.html",
+    "axiom/v1.1/SHA256SUMS.txt",
+    "axiom/v1.1/download.html",
+    "axiom/v1.1/install.sh",
+    "axiom/v1.2.1/download.html",
+    "axiom/v1.2.1/install.sh",
+    "axiom/v1.2/SHA256SUMS.txt",
+    "axiom/v1.2/download.html",
+    "axiom/v1.2/install.sh"
+  ],
+  "archive": [
+    "assets/prompts/portfolio.md"
+  ]
+}
