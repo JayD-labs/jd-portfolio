@@ -1,138 +1,155 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-layout="portfolio-v2">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B6406">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Justin-Daniel Schuldt · JD Engineering</title>
-<link rel="stylesheet" href="/jd-design-tokens.css">
-<link rel="stylesheet" href="/style.css">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/assets/icons/jd-192.png">
-<link rel="apple-touch-icon" href="/assets/icons/jd-180.png">
-<script defer src="/script.js"></script>
-<meta name="description" content="Persönliches DevOps-Lernportfolio mit Projekten, Praxis und Nachweisen.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B6406">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Justin-Daniel Schuldt · IT &amp; DevOps Portfolio</title>
+  <meta name="description" content="Justin-Daniel Schuldt – mein Weg in die IT und Richtung DevOps. Eigene Projekte, praktische Erfahrungen und Lernnachweise.">
+  <link rel="canonical" href="https://jd-schuldt.de/">
+  <link rel="stylesheet" href="/jd-design-tokens.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/jd-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/jd-180.png">
+  <script defer src="/script.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Zum Inhalt</a>
-<header>
-<div class="shell nav"><a class="brand" href="/">JD<span>.</span> <small>ENGINEERING</small></a>
-<nav aria-label="Hauptnavigation"><a href="#projects">Projekte</a><a href="#skills">Skills</a><a href="#certificates">Nachweise</a><a href="#contact">Kontakt</a>
-</nav><button id="theme" type="button" hidden aria-label="Farbschema wechseln">◐</button>
-</div>
-</header>
-<main class="shell" id="main" tabindex="-1"><!-- HERO: Texte direkt hier ändern -->
-<section class="hero" id="hero">
-<div>
-<p class="eyebrow">PORTFOLIO / IT-QUEREINSTIEG</p>
-<h1>Justin-Daniel<br>Schuldt<span>.</span>
-</h1>
-<p class="role">Angehender DevOps Engineer</p>
-<p class="intro">Ich lerne, wie zuverlässige Systeme entstehen: durch eigene Projekte, strukturierte Fehlersuche und nachvollziehbare Änderungen.</p>
-<div class="links"><a class="primary" href="#projects">Projekte ansehen →</a><a href="https://github.com/JayD-labs">GitHub ↗</a>
-</div>
-</div>
-<aside class="profile">
-<img class="profile-photo" src="/assets/images/profile-BnW.jpg" alt="Schwarz-Weiß-Porträt von Justin-Daniel Schuldt" width="1536" height="1920" decoding="async">
-<p class="eyebrow">MEIN FOKUS</p>
-<p>Linux · Container · Automatisierung</p>
-<p class="muted">Praxis sammeln. Verstehen. Dokumentieren.</p>
-</aside>
-</section>
-<span id="main-content"></span>
-<!-- PROJEKTE: Karten hier bearbeiten -->
-<section id="projects">
-<div class="section-heading">
-<div>
-<p class="eyebrow">01 / PROJEKTE</p>
-<h2>Projekte</h2>
-</div>
-</div>
-<div class="grid">
-<article class="card">
-<p class="eyebrow">Web · Browsergame</p>
-<h3>RPSLS Battle Arena</h3>
-<p>Browsergame mit Progression, lokalen Spielständen und JSON-Export. Dokumentierte Tests für Spiellogik und Browser. <a href="https://github.com/JayD-labs/rpsls-battle-arena/actions/runs/48611717772">Erfolgreicher Arena-CI-Lauf ↗</a>
-</p>
-<p class="tags">HTML · CSS · JavaScript</p>
-<div class="links"><a href="https://rpsls.jd-schuldt.de/">Live-Demo ↗</a><a href="https://github.com/JayD-labs/rpsls-battle-arena">Quellcode ↗</a>
-</div>
-</article>
-<article class="card">
-<p class="eyebrow">Infrastruktur · Security</p>
-<h3>Vaultwarden</h3>
-<p>Dokumentiertes Homelab-Projekt: Container, privater VPN-Zugang und HTTPS. Kein öffentlicher Betriebsstatus.</p>
-<p class="tags">Linux · Docker · WireGuard</p>
-<div class="links"><a href="https://github.com/JayD-labs/vaultwarden">Quellcode ↗</a>
-</div>
-</article>
-<article class="card">
-<p class="eyebrow">Automatisierung · KI</p>
-<h3>Axiom</h3>
-<p>Modularer Setup-Wizard für autorisierte Integrationen mit browserbasiertem Export.</p>
-<p class="tags">HTML · CSS · JavaScript</p>
-<div class="links"><a href="https://axiom.jd-schuldt.de/">Live-Demo ↗</a><a href="https://github.com/JayD-labs/axiom-web">Quellcode ↗</a>
-</div>
-</article>
-<article class="card">
-<p class="eyebrow">Web · CI/CD</p>
-<h3>JD Portfolio</h3>
-<p>Statische Website ohne Framework oder Build-Schritt. KI-unterstützte Entwicklung, mit automatisierten Prüfungen als Qualitätsziel.</p>
-<p class="tags">HTML · CSS · GitHub Actions</p>
-<div class="links"><a href="https://github.com/JayD-labs/jd-portfolio">Quellcode ↗</a><a href="https://github.com/JayD-labs/jd-portfolio/actions">CI-Prüfläufe ↗</a></div>
-</article>
-</div>
-</section>
-<section id="skills">
-<p class="eyebrow">02 / LERNSTAND</p>
-<h2>Mein Lernstand</h2>
-<div class="grid three">
-<article class="card">
-<h3>Praxis</h3>
-<p>Linux, Git, Docker Compose, privater VPN-Zugang und Self-hosting.</p>
-</article>
-<article class="card">
-<h3>Grundlagen</h3>
-<p>Python, Bash, HTML und CSS.</p>
-</article>
-<article class="card">
-<h3>Lernziele</h3>
-<p>SQLite, CI/CD, Infrastructure as Code, Monitoring, Cloud und Kubernetes.</p>
-</article>
-</div>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="JD Engineering – Startseite">JD<span>.</span><small>ENGINEERING</small></a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#projects">Projekte</a>
+        <a href="#skills">Lernstand</a>
+        <a href="#certificates">Nachweise</a>
+        <a href="#contact">Kontakt</a>
+      </nav>
+      <button id="theme" type="button" hidden aria-label="Farbschema wechseln">◐</button>
+    </div>
+  </header>
 
-</section>
-<section id="about" class="card">
-<p class="eyebrow">03 / ÜBER MICH</p>
-<h2>Verstehen statt nur übernehmen.</h2>
-<p>Ich möchte beruflich in die IT wechseln und meine Fähigkeiten anhand realer Projekte ausbauen. Dazu gehört auch, KI-unterstützten Code selbst nachzuvollziehen und zu testen.</p>
-</section>
-<!-- NACHWEISE: nur die wichtigsten Lernpfade, keine PDF-Sammlung -->
-<section id="certificates">
-  <p class="eyebrow">04 / NACHWEISE</p>
-  <h2>Was ich gelernt habe.</h2>
-  <div class="card">
-    <h3>Microsoft Learn</h3>
-    <p>Python-Grundlagen · Python-Programme erstellen · HTML &amp; CSS · AI Prompting</p>
-    <div class="links"><a href="https://learn.microsoft.com/de-de/users/justindanielschuldt-7930/achievements">Lernprofil öffnen ↗</a></div>
-  </div>
-</section>
-<!-- KONTAKT: öffentliche Profile und E-Mail -->
-<section id="contact">
-  <p class="eyebrow">05 / KONTAKT</p>
-  <h2>Kontakt</h2>
-  <div class="links">
-    <a class="primary" href="mailto:kontakt@jd-schuldt.de">E-Mail schreiben</a>
-    <a href="https://github.com/JayD-labs">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/justin-daniel-schuldt-23577b3b0/">LinkedIn ↗</a>
-  </div>
-</section>
-</main>
-<footer class="shell footer">
-  <span>JD Engineering · Persönliches Lernportfolio</span>
-  <nav aria-label="Weitere Links"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
-</footer>
+  <main class="shell" id="main" tabindex="-1">
+    <!-- HERO: Name, Kurzprofil und Portrait -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="marker" aria-hidden="true"></span> IT-QUEREINSTIEG / PORTFOLIO</p>
+        <h1 id="hero-title">Justin-Daniel<br>Schuldt<span>.</span></h1>
+        <p class="role">Angehender DevOps Engineer</p>
+        <p class="intro">Ich baue eigene Projekte, betreibe Linux-Systeme und lerne, wie aus einzelnen Technologien zuverlässige, nachvollziehbare Lösungen werden.</p>
+        <div class="links">
+          <a class="primary" href="#projects">Meine Projekte <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="https://github.com/JayD-labs">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-focus">Linux <span>·</span> Container <span>·</span> Automatisierung</p>
+      </div>
+      <figure class="profile">
+        <div class="portrait-frame">
+          <img class="profile-photo" src="/assets/images/profile-BnW.jpg" alt="Schwarz-Weiß-Porträt von Justin-Daniel Schuldt" width="1536" height="1920" fetchpriority="high">
+        </div>
+        <figcaption><span>JD ENGINEERING</span><span>Praxis statt Theorie allein.</span></figcaption>
+      </figure>
+    </section>
+    <span id="main-content"></span>
+
+    <!-- PROJEKTE: Karten und Quellcode-Links direkt hier bearbeiten -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / PROJEKTE</p><h2 id="projects-title">Was ich baue.</h2></div>
+        <p>Eigene Projekte als praktische Lernumgebung – mit nachvollziehbarem Quellcode und technischen Nachweisen.</p>
+      </div>
+      <div class="project-grid">
+        <article class="card featured">
+          <div class="featured-copy">
+            <p class="eyebrow">AUSGEWÄHLTES PROJEKT / 01</p>
+            <h3>RPSLS Battle Arena</h3>
+            <p>Ein Browsergame rund um Schere, Stein, Papier, Echse und Spock. Mit Progression, lokalen Spielständen, JSON-Export und automatisierten Tests.</p>
+            <ul class="tags" aria-label="Technologien"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="links">
+              <a class="primary" href="https://rpsls.jd-schuldt.de/">Spiel starten <span aria-hidden="true">↗</span></a>
+              <a class="secondary" href="https://github.com/JayD-labs/rpsls-battle-arena">Quellcode <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="project-evidence">
+            <p class="eyebrow">TECHNISCHER NACHWEIS</p>
+            <p class="evidence-title">Vom Code zum Spiel.</p>
+            <ol class="delivery-flow"><li>Spiellogik</li><li>Browser-Tests</li><li>GitHub Pages</li></ol>
+            <a href="https://github.com/JayD-labs/rpsls-battle-arena/actions/runs/48611717772">Erfolgreicher Arena-CI-Lauf ↗</a>
+          </div>
+        </article>
+        <article class="card project">
+          <p class="eyebrow">02 / INFRASTRUKTUR</p>
+          <h3>Vaultwarden</h3>
+          <p>Dokumentiertes Homelab-Projekt für Self-Hosting mit Containern, privatem VPN-Zugang und HTTPS. Kein öffentlicher Betriebsstatus.</p>
+          <ul class="tags" aria-label="Technologien"><li>Linux</li><li>Docker</li><li>WireGuard</li></ul>
+          <div class="links"><a href="https://github.com/JayD-labs/vaultwarden">Projekt ansehen ↗</a></div>
+        </article>
+        <article class="card project">
+          <p class="eyebrow">03 / AUTOMATISIERUNG</p>
+          <h3>Axiom</h3>
+          <p>Ein modularer Setup-Wizard für autorisierte KI-Integrationen mit browserbasiertem Export. Eine Übung in Systemgrenzen und Dokumentation.</p>
+          <ul class="tags" aria-label="Technologien"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="links"><a href="https://axiom.jd-schuldt.de/">Demo ↗</a><a href="https://github.com/JayD-labs/axiom-web">Code ↗</a></div>
+        </article>
+        <article class="card project">
+          <p class="eyebrow">04 / WEB &amp; DELIVERY</p>
+          <h3>JD Portfolio</h3>
+          <p>Diese Website: statisches HTML, CSS und JavaScript, bewusst ohne Framework. KI-unterstützt umgesetzt; CI/CD ist Teil meines Lernwegs.</p>
+          <ul class="tags" aria-label="Technologien"><li>HTML</li><li>CSS</li><li>GitHub Actions</li></ul>
+          <div class="links"><a href="https://github.com/JayD-labs/jd-portfolio">Code ↗</a><a href="https://github.com/JayD-labs/jd-portfolio/actions">CI-Nachweise ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LERNSTAND: Praxis, Grundlagen und Lernziele getrennt halten -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / TECHNOLOGIEN</p><h2 id="skills-title">Mein Lernstand.</h2></div>
+        <p>Keine erfundenen Prozentwerte: Ich unterscheide praktische Erfahrungen, Grundlagen und Themen, die ich noch vertiefen möchte.</p>
+      </div>
+      <div class="skill-grid">
+        <article class="card skill"><p class="eyebrow">IM EINSATZ</p><h3>Praxis</h3><ul class="skill-list"><li>Linux</li><li>Git</li><li>Docker Compose</li><li>Privater VPN-Zugang</li><li>Self-Hosting</li></ul></article>
+        <article class="card skill"><p class="eyebrow">IM AUFBAU</p><h3>Grundlagen</h3><ul class="skill-list"><li>Python</li><li>Bash</li><li>HTML</li><li>CSS</li></ul></article>
+        <article class="card skill"><p class="eyebrow">ALS NÄCHSTES</p><h3>Lernziele</h3><ul class="skill-list"><li>SQLite</li><li>CI/CD</li><li>Infrastructure as Code</li><li>Monitoring</li><li>Cloud &amp; Kubernetes</li></ul></article>
+      </div>
+    </section>
+
+    <!-- ÜBER MICH UND NACHWEISE -->
+    <div class="info-grid">
+      <section id="about" class="info-panel" aria-labelledby="about-title">
+        <p class="eyebrow">03 / ÜBER MICH</p>
+        <h2 id="about-title">Verstehen.<br>Umsetzen.<br>Weiterlernen.</h2>
+        <p>Ich möchte beruflich in die IT wechseln. Meine Projekte helfen mir, technische Zusammenhänge zu verstehen, Fehler zu analysieren und Lösungen Schritt für Schritt zu verbessern. Auch KI-unterstützten Code möchte ich selbst nachvollziehen können.</p>
+      </section>
+      <section id="certificates" class="info-panel" aria-labelledby="certificates-title">
+        <p class="eyebrow">04 / NACHWEISE</p>
+        <h2 id="certificates-title">Microsoft Learn.</h2>
+        <p>Abgeschlossene Lerninhalte und dokumentierte Grundlagen:</p>
+        <ul class="certificate-list">
+          <li>Python – erste Schritte</li>
+          <li>Python – Programme erstellen</li>
+          <li>HTML &amp; CSS</li>
+          <li>AI Prompting</li>
+        </ul>
+        <div class="links"><a class="secondary" href="https://learn.microsoft.com/de-de/users/justindanielschuldt-7930/achievements">Lernprofil ansehen ↗</a></div>
+      </section>
+    </div>
+
+    <!-- KONTAKT: nur öffentliche Kontaktdaten -->
+    <section id="contact" class="contact-panel" aria-labelledby="contact-title">
+      <div><p class="eyebrow">05 / KONTAKT</p><h2 id="contact-title">In Kontakt kommen.</h2><p>Für Austausch über IT, Projekte oder berufliche Möglichkeiten.</p></div>
+      <div class="contact-links">
+        <a class="primary" href="mailto:kontakt@jd-schuldt.de">kontakt@jd-schuldt.de</a>
+        <a href="https://github.com/JayD-labs">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/justin-daniel-schuldt-23577b3b0/">LinkedIn ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>JD Engineering · Persönliches Lernportfolio</span>
+    <nav aria-label="Weitere Links"><a href="#hero">Nach oben ↑</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+  </footer>
 </body>
 </html>

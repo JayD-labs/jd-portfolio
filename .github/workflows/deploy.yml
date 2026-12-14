@@ -1,4 +1,4 @@
-# One-time approved initial release; subsequent releases require manual approval.
+# Explicit commit-bound approval; future releases require manual approval.
 name: Deploy portfolio
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   checks:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == '4cb53c71f346ac1311ef46ef7229eb001e10c127') || (github.event_name == 'workflow_dispatch' && vars.PORTFOLIO_RELEASE_APPROVED == 'true'))
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && github.event.before == 'fbf647b4e7dcaff3e1ae2117f7c5e9deca09dc47') || (github.event_name == 'workflow_dispatch' && vars.PORTFOLIO_RELEASE_APPROVED == 'true'))
     uses: ./.github/workflows/ci.yml
   prepare:
     needs: checks

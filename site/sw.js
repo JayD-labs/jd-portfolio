@@ -1,5 +1,5 @@
 // Bei Änderungen am Offline-Inhalt die Versionsnummer erhöhen.
-const CACHE = 'jd-portfolio-html-v3';
+const CACHE = 'jd-portfolio-html-v4';
 const ASSETS = ['/', '/index.html', '/style.css', '/jd-design-tokens.css', '/assets/images/profile-BnW.jpg', '/script.js', '/manifest.webmanifest', '/assets/icons/jd-180.png', '/assets/icons/jd-192.png', '/assets/icons/jd-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));

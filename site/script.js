@@ -1,19 +1,31 @@
-// Optionaler Farbschema-Schalter; die Navigation benötigt kein JavaScript.
+// Farbschema-Schalter: Navigation und Inhalte funktionieren auch ohne JS.
 const toggle = document.querySelector('#theme');
+const preference = matchMedia('(prefers-color-scheme: dark)');
+function isDark() {
+  const theme = document.documentElement.dataset.theme;
+  return theme ? theme === 'dark' : preference.matches;
+}
+function updateToggle() {
+  if (!toggle) return;
+  toggle.textContent = isDark() ? '☀' : '☾';
+  toggle.setAttribute('aria-label', isDark() ? 'Zum hellen Design wechseln' : 'Zum dunklen Design wechseln');
+}
 try {
   const saved = localStorage.getItem('jd-theme');
   if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
-} catch { /* Speicher kann gesperrt sein. */ }
+} catch { /* Optionaler Speicher kann gesperrt sein. */ }
 if (toggle) {
   toggle.hidden = false;
+  updateToggle();
+  preference.addEventListener('change', updateToggle);
   toggle.addEventListener('click', () => {
-    const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
-    const theme = dark ? 'light' : 'dark';
+    const theme = isDark() ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem('jd-theme', theme); } catch { /* optional */ }
+    updateToggle();
   });
 }
-// Nur auf der eigenen Portfolio-Oberfläche, nie auf historischen Axiom-Seiten.
-if ('serviceWorker' in navigator && location.pathname === '/') {
+// Nur das öffentliche Portfolio registriert den Service Worker.
+if ('serviceWorker' in navigator && ['/', '/index.html'].includes(location.pathname)) {
   navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(console.warn);
 }

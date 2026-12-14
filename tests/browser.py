@@ -30,6 +30,14 @@ def check_layout(browser, url):
                 assert page.locator('nav[aria-label="Hauptnavigation"]').is_visible()
             page.goto(url + '/')
             assert page.locator('#projects .card').count() == 4
+            assert page.locator('#projects .featured').count() == 1
+            assert page.locator('html').get_attribute('data-layout') == 'portfolio-v2'
+            assert 'SQLite' in page.locator('#skills .skill').nth(2).inner_text()
+            assert 'CI/CD' not in page.locator('#skills .skill').nth(1).inner_text()
+            for link in page.locator('.links a, .contact-links a, .nav nav a').all():
+                assert link.bounding_box()['height'] >= 44, link.inner_text()
+            assert page.evaluate("""() => [...document.querySelectorAll('.project-grid > .card, .skill-grid > .card')]
+                .every(el => el.scrollWidth <= el.clientWidth + 1)"""), (width, scheme)
             assert page.locator('.profile-photo').evaluate('(img) => img.complete && img.naturalWidth > 0')
             assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--green-600').trim().toLowerCase()") == '#0b6406'
             if width in (390, 820, 1440):
@@ -51,6 +59,7 @@ def check_interactions(browser, url, site):
     assert page.evaluate('document.activeElement.id') == 'main'
     page.locator('#theme').click()
     assert page.evaluate('document.documentElement.dataset.theme') == 'light'
+    assert page.locator('#theme').get_attribute('aria-label') == 'Zum dunklen Design wechseln'
     page.reload()
     assert page.evaluate('document.documentElement.dataset.theme') == 'light'
     page.wait_for_function('navigator.serviceWorker.controller !== null')
@@ -62,6 +71,7 @@ def check_interactions(browser, url, site):
     page.goto(url + '/')
     assert page.locator('h1').is_visible()
     assert page.locator('.profile-photo').evaluate('(img) => img.complete && img.naturalWidth > 0')
+    assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--green-600').trim().toLowerCase()") == '#0b6406'
     # The worker must not serve the cached homepage for an obsolete Axiom URL.
     try:
         page.goto(url + '/axiom/index.html')

@@ -32,3 +32,7 @@ Lokale statische Prüfungen der Clean Edition erfolgreich. Chromium-Navigation l
 ## Initial release approval · 14.12.2026
 
 JD explicitly approved the live deployment despite the disclosed address gap. No private address is published; legalReviewed stays false. The owner reported successful Pages DNS check and HTTPS configuration; independent ownership and browser checks remain outstanding. A one-time push-triggered release is restricted to the preceding commit 4cb53c71f346ac1311ef46ef7229eb001e10c127, with full CI required. Future deployments remain manual with the strict gate and repository variable. Indexing is enabled and checked by Lighthouse. DNS and the old repo remain untouched.
+
+## Redesign · 14.12.2026
+
+JD requested a complete redesign and deployment after green CI. One commit-bound release approval is recorded; legal review remains false and no address is published. JD Design System v1.1 with #0B6406, original portrait, truthful learning levels, featured RPSLS project, responsive layouts and no added runtime dependencies. CI now also checks tap targets and the revised learning sections. SW cache v4. Previous production release 5812175dee862fee206d3f721310a209b8bfd2f0 remains the rollback reference; revert via a new reviewed commit and re-run approved deployment, no force push. Before redesign the apex returned HTTP 200, www HTTP 404, RPSLS and Axiom subdomains HTTP 200. No DNS changes. www mapping still needs independent verification. Manual iPhone/Edge installation remains open.
