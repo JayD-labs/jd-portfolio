@@ -30,6 +30,8 @@ def check_layout(browser, url):
                 assert page.locator('nav[aria-label="Hauptnavigation"]').is_visible()
             page.goto(url + '/')
             assert page.locator('#projects .card').count() == 4
+            assert page.locator('.profile-photo').evaluate('(img) => img.complete && img.naturalWidth > 0')
+            assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--green-600').trim().toLowerCase()") == '#0b6406'
             if width in (390, 820, 1440):
                 page.screenshot(path=REPORTS / f'{scheme}-{width}.png', full_page=True)
             print(f'Layout: {scheme}, {width}px, all four pages')
@@ -59,6 +61,7 @@ def check_interactions(browser, url, site):
     context.set_offline(True)
     page.goto(url + '/')
     assert page.locator('h1').is_visible()
+    assert page.locator('.profile-photo').evaluate('(img) => img.complete && img.naturalWidth > 0')
     # The worker must not serve the cached homepage for an obsolete Axiom URL.
     try:
         page.goto(url + '/axiom/index.html')

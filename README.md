@@ -5,7 +5,9 @@ Persönliches DevOps-Lernportfolio. Eine Startseite, zwei Rechtstexte und eine 4
 ## Dateien ändern
 
 - `site/index.html`: Texte, Links, Projektkarten, Skills und Nachweise.
-- `site/style.css`: Farben ganz oben in den CSS-Variablen, danach Layout und responsive Regeln.
+- `site/jd-design-tokens.css`: JD Design System v1.1, zentrale Farben und Theme-Werte.
+- `site/style.css`: Layout und responsive Regeln.
+- `site/assets/images/profile-BnW.jpg`: Schwarz-Weiß-Porträt.
 - `site/script.js`: optionaler Hell/Dunkel-Schalter und PWA-Registrierung.
 - `site/sw.js`: Offline-Cache; bei Änderung an Offline-Dateien Versionsnummer erhöhen.
 - `site/manifest.webmanifest`, `site/assets/icons/`: Web-App-Name und Icons.
